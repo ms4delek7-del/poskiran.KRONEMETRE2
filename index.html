@@ -176,7 +176,7 @@
         </div>
         <div>
           <h2 class="text-sm font-bold text-white leading-tight">Kayıtlı Ölçümler</h2>
-          <p class="text-[11px] text-slate-400">Personel, model ve süre geçmişi</p>
+          <p class="text-[11px] text-slate-400">Personel, model, operasyon ve süre geçmişi</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -321,7 +321,7 @@
     </section>
   </main>
 
-  <!-- ALT BİLGİ ÇUBUĞU (KAYDET, MODEL, PERSONEL) -->
+  <!-- ALT BİLGİ ÇUBUĞU (KAYDET, PERSONEL, MODEL, OPERASYON) -->
   <footer class="bg-slateDark-900 border-t border-slateDark-700 mt-auto">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-4 text-xs">
       <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
@@ -336,13 +336,6 @@
           <span>KAYDET</span>
         </button>
 
-        <!-- Model -->
-        <div class="flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-400 font-semibold">MODEL :</span>
-          <input id="metaModel" type="text" value="ADI" placeholder="ADI" aria-label="Model Adı"
-            class="w-28 sm:w-32 bg-transparent text-white font-bold focus:outline-none focus:text-tealBrand-400 border-b border-transparent focus:border-tealBrand-400" />
-        </div>
-
         <!-- Personel -->
         <div class="flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 rounded-lg px-2.5 py-1.5">
           <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -353,9 +346,29 @@
           <input id="metaUser" type="text" value="ADI" placeholder="ADI" aria-label="Personel Adı"
             class="w-24 sm:w-28 bg-transparent text-slate-200 font-medium focus:outline-none focus:text-tealBrand-400 border-b border-transparent focus:border-tealBrand-400" />
         </div>
+
+        <!-- Model -->
+        <div class="flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 rounded-lg px-2.5 py-1.5">
+          <span class="text-slate-400 font-semibold">MODEL :</span>
+          <input id="metaModel" type="text" value="ADI" placeholder="ADI" aria-label="Model Adı"
+            class="w-24 sm:w-28 bg-transparent text-white font-bold focus:outline-none focus:text-tealBrand-400 border-b border-transparent focus:border-tealBrand-400" />
+        </div>
+
+        <!-- Operasyon -->
+        <div class="flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 rounded-lg px-2.5 py-1.5">
+          <span class="text-slate-400 font-semibold">OPERASYON :</span>
+          <input id="metaOperation" type="text" value="ADI" placeholder="ADI" aria-label="Operasyon Adı"
+            class="w-24 sm:w-28 bg-transparent text-white font-bold focus:outline-none focus:text-tealBrand-400 border-b border-transparent focus:border-tealBrand-400" />
+        </div>
       </div>
 
-      <span class="text-[11px] text-slate-500 font-medium">POSKIRAN KONFEKSİYON</span>
+      <!-- Sağ Alt Marka ve Yıldız ÇELİK (Turuncu Gradyan Cam Arka Plan) -->
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] text-slate-500 font-medium">POSKIRAN KONFEKSİYON</span>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide text-orange-100 bg-gradient-to-r from-orange-500/30 via-amber-500/25 to-orange-600/30 backdrop-blur-md border border-orange-400/40 shadow-[0_4px_15px_rgba(249,115,22,0.22)]">
+          Yıldız ÇELİK
+        </span>
+      </div>
     </div>
   </footer>
 
@@ -670,6 +683,7 @@
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-tealBrand-400 truncate">${escapeHtml(rec.model)}</div>
               <div class="text-[11px] text-slate-300 font-medium mt-0.5 truncate">Personel: <span class="text-white">${escapeHtml(rec.personel)}</span></div>
+              <div class="text-[11px] text-slate-300 font-medium mt-0.5 truncate">Operasyon: <span class="text-white">${escapeHtml(rec.operasyon || 'Belirtilmedi')}</span></div>
               <div class="text-[10px] text-slate-500 mt-0.5 tabular-nums">${escapeHtml(rec.date)}</div>
             </div>
             <button type="button" onclick="deleteRecord('${escapeHtml(rec.id)}')" title="Kaydı sil"
@@ -705,6 +719,7 @@
       const m = calculateMetrics();
       const model = (document.getElementById('metaModel')?.value || 'Belirtilmedi').trim() || 'Belirtilmedi';
       const personel = (document.getElementById('metaUser')?.value || 'Belirtilmedi').trim() || 'Belirtilmedi';
+      const operasyon = (document.getElementById('metaOperation')?.value || 'Belirtilmedi').trim() || 'Belirtilmedi';
       const dateStr = document.getElementById('headerClock')?.textContent || new Date().toLocaleString('tr-TR');
 
       const record = {
@@ -712,6 +727,7 @@
         date: dateStr,
         personel: personel,
         model: model,
+        operasyon: operasyon,
         avgTime: formatSec(m.adjAvg),
         minQty: formatSec(m.minQty),
         hourQty: formatInt(m.hourQty)
@@ -1091,12 +1107,13 @@
       const m = calculateMetrics();
       const model = (document.getElementById('metaModel')?.value || 'ADI').trim();
       const user = (document.getElementById('metaUser')?.value || 'ADI').trim();
+      const operation = (document.getElementById('metaOperation')?.value || 'ADI').trim();
       const dateStr = document.getElementById('headerClock')?.textContent || '';
-      return { m, model, user, dateStr };
+      return { m, model, user, operation, dateStr };
     }
 
     function shareViaWhatsApp() {
-      const { m, model, user, dateStr } = getShareMetaAndMetrics();
+      const { m, model, user, operation, dateStr } = getShareMetaAndMetrics();
       const lapLines = m.analyzedJobs.map(j => {
         const tag = j.elapsed === 0 ? 'Ölçülmedi' : (j.isAnomaly ? 'Sapma' : 'Normal');
         return `• ${j.id}. İş: ${formatSec(j.elapsed)} sn (${tag})`;
@@ -1105,8 +1122,9 @@
       const text = [
         `*POSKIRAN KONFEKSİYON*`,
         `Tarih: ${dateStr}`,
-        `Model: ${model}`,
         `Personel: ${user}`,
+        `Model: ${model}`,
+        `Operasyon: ${operation}`,
         ``,
         `*ÖLÇÜM ÖZETİ*`,
         `• Ortalama Süre: *${formatSec(m.adjAvg)} sn* (Ham: ${formatSec(m.rawAvg)} sn + ${formatSec(state.allowance)} sn Ek)`,
@@ -1127,12 +1145,13 @@
     }
 
     function exportAsExcel() {
-      const { m, model, user, dateStr } = getShareMetaAndMetrics();
+      const { m, model, user, operation, dateStr } = getShareMetaAndMetrics();
       const rows = [
         ['POSKIRAN KONFEKSİYON - ZAMAN ETÜDÜ ÇIKTISI'],
         ['Tarih', dateStr],
-        ['Model', model],
         ['Personel', user],
+        ['Model', model],
+        ['Operasyon', operation],
         [],
         ['METRİK', 'DEĞER'],
         ['Ortalama Süre (sn)', formatSec(m.adjAvg)],
