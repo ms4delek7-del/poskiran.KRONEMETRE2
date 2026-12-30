@@ -70,6 +70,25 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Üst bilgi çubuğu hareketli turuncu-kehribar gradyan animasyonu */
+    @keyframes headerGradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .header-animated-gradient {
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #c2410c, #d97706);
+      background-size: 300% 300%;
+      animation: headerGradientMove 8s ease infinite;
+    }
+
     /* Yazdırma / PDF görünümü optimizasyonu */
     @media print {
       body {
@@ -93,23 +112,23 @@
 <body class="bg-slateDark-950 text-slate-100 min-h-screen flex flex-col selection:bg-tealBrand-500 selection:text-white">
 
   <!-- ÜST BİLGİ ÇUBUĞU (HEADER) -->
-  <header class="bg-slateDark-900 border-b border-slateDark-700 sticky top-0 z-30 shadow-lg">
+  <header class="header-animated-gradient border-b border-orange-300/30 sticky top-0 z-30 shadow-lg">
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Sol Kayıtlar Butonu, Logo ve Başlık -->
       <div class="flex items-center gap-2.5 sm:gap-3">
         <button id="btnOpenRecordsDrawer" type="button" title="Kayıtlı Ölçümleri Aç"
-          class="relative inline-flex items-center gap-1.5 bg-slateDark-800 hover:bg-slateDark-750 border border-slateDark-600 text-slate-200 px-2.5 py-1.5 rounded-xl font-bold text-xs transition active:scale-95 no-print">
-          <svg class="w-4 h-4 text-tealBrand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          class="relative inline-flex items-center gap-1.5 bg-slateDark-950/60 hover:bg-slateDark-950/80 backdrop-blur-md border border-white/20 text-white px-2.5 py-1.5 rounded-xl font-bold text-xs transition active:scale-95 no-print shadow-sm">
+          <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
             <rect x="9" y="3" width="6" height="4" rx="1"></rect>
             <path d="M9 12h6"></path>
             <path d="M9 16h6"></path>
           </svg>
           <span class="hidden sm:inline">Kayıtlar</span>
-          <span id="recordsCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-tealBrand-500 text-white text-[10px] font-extrabold tabular-nums">0</span>
+          <span id="recordsCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slateDark-950 text-[10px] font-extrabold tabular-nums">0</span>
         </button>
 
-        <div class="w-9 h-9 rounded-xl bg-slateDark-800 border border-slateDark-700 flex items-center justify-center text-tealBrand-400 shrink-0 shadow-inner">
+        <div class="w-9 h-9 rounded-xl bg-slateDark-950/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-amber-200 shrink-0 shadow-inner">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="13" r="8"></circle>
             <path d="M12 9v4l2.5 1.5"></path>
@@ -119,7 +138,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-xs sm:text-sm font-bold tracking-wide text-tealBrand-400 leading-tight">
+          <h1 class="text-xs sm:text-sm font-extrabold tracking-wide text-amber-50 drop-shadow-sm leading-tight">
             POSKIRAN KONFEKSİYON
           </h1>
         </div>
@@ -129,7 +148,7 @@
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
         <!-- PWA Uygulamayı Yükle Butonu -->
         <button id="btnInstallApp" type="button"
-          class="inline-flex items-center gap-1.5 bg-tealBrand-500/15 hover:bg-tealBrand-500/25 border border-tealBrand-500/50 text-tealBrand-400 px-2.5 py-1.5 rounded-lg font-bold transition active:scale-95 no-print">
+          class="inline-flex items-center gap-1.5 bg-slateDark-950/60 hover:bg-slateDark-950/80 backdrop-blur-md border border-white/20 text-amber-200 px-2.5 py-1.5 rounded-lg font-bold transition active:scale-95 no-print shadow-sm">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -140,14 +159,14 @@
         </button>
 
         <!-- Canlı Durum Rozeti -->
-        <div id="liveBadge" class="flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 text-slate-300 px-2.5 py-1.5 rounded-lg font-semibold transition-colors">
-          <span id="liveBadgeDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <div id="liveBadge" class="flex items-center gap-1.5 bg-slateDark-950/60 backdrop-blur-md border border-white/20 text-white px-2.5 py-1.5 rounded-lg font-semibold transition-colors shadow-sm">
+          <span id="liveBadgeDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
           <span id="liveBadgeText">Hazır (0.00 sn)</span>
         </div>
 
         <!-- Tarih ve Saat -->
-        <div class="hidden sm:flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 text-slate-300 px-2.5 py-1.5 rounded-lg tabular-nums">
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="hidden sm:flex items-center gap-1.5 bg-slateDark-950/60 backdrop-blur-md border border-white/20 text-white px-2.5 py-1.5 rounded-lg tabular-nums shadow-sm">
+          <svg class="w-3.5 h-3.5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -1047,16 +1066,16 @@
       const liveBadgeText = document.getElementById('liveBadgeText');
 
       if (state.activeTimerId !== null) {
-        liveBadge.className = 'flex items-center gap-1.5 bg-amber-950/70 border border-amber-600/60 text-amber-300 px-2.5 py-1.5 rounded-lg font-semibold';
+        liveBadge.className = 'flex items-center gap-1.5 bg-slateDark-950/75 backdrop-blur-md border border-amber-300/60 text-amber-200 px-2.5 py-1.5 rounded-lg font-semibold shadow-sm';
         liveBadgeDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
         liveBadgeText.textContent = `${state.activeTimerId}. İş Ölçülüyor`;
       } else if (m.totalMeasured > 0) {
-        liveBadge.className = 'flex items-center gap-1.5 bg-emerald-950/70 border border-emerald-700/50 text-emerald-400 px-2.5 py-1.5 rounded-lg font-semibold';
+        liveBadge.className = 'flex items-center gap-1.5 bg-slateDark-950/75 backdrop-blur-md border border-emerald-400/60 text-emerald-300 px-2.5 py-1.5 rounded-lg font-semibold shadow-sm';
         liveBadgeDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
         liveBadgeText.textContent = 'Aktif Ölçüm';
       } else {
-        liveBadge.className = 'flex items-center gap-1.5 bg-slateDark-800 border border-slateDark-700 text-slate-300 px-2.5 py-1.5 rounded-lg font-semibold';
-        liveBadgeDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        liveBadge.className = 'flex items-center gap-1.5 bg-slateDark-950/60 backdrop-blur-md border border-white/20 text-white px-2.5 py-1.5 rounded-lg font-semibold shadow-sm';
+        liveBadgeDot.className = 'w-2 h-2 rounded-full bg-amber-300';
         liveBadgeText.textContent = 'Hazır (0.00 sn)';
       }
 
